@@ -1,0 +1,275 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────────────────
+   NEUROFORGE AI — Design System
+   Background  : #0B0F19  (deep navy-dark)
+   Surface-1   : #111827  (cards, sidebar)
+   Surface-2   : #1a2235  (inputs, secondary cards)
+   Border      : rgba(255,255,255,0.07)
+   Primary     : #6366f1  (indigo-500)
+   Primary dim : rgba(99,102,241,0.12)
+   Text-main   : #f1f5f9
+   Text-muted  : #64748b
+   Text-dim    : #334155
+───────────────────────────────────────────────────────── */
+
+@layer base {
+  :root {
+    --c-bg:         #0B0F19;
+    --c-surface-1:  #111827;
+    --c-surface-2:  #161f2e;
+    --c-border:     rgba(255,255,255,0.07);
+    --c-border-md:  rgba(255,255,255,0.10);
+    --c-primary:    #6366f1;
+    --c-primary-bg: rgba(99,102,241,0.10);
+    --c-primary-bd: rgba(99,102,241,0.20);
+    --c-text:       #f1f5f9;
+    --c-muted:      #64748b;
+    --c-dim:        #334155;
+    --radius-card:  14px;
+    --radius-btn:   10px;
+    --shadow-card:  0 1px 3px rgba(0,0,0,0.4), 0 1px 2px rgba(0,0,0,0.3);
+    --shadow-hover: 0 4px 16px rgba(0,0,0,0.5);
+  }
+
+  :root[data-theme='light'] {
+    --c-bg:         #f8fafc;
+    --c-surface-1:  #ffffff;
+    --c-surface-2:  #f1f5f9;
+    --c-border:     rgba(0,0,0,0.08);
+    --c-border-md:  rgba(0,0,0,0.15);
+    --c-primary:    #4f46e5;
+    --c-primary-bg: rgba(79,70,229,0.10);
+    --c-primary-bd: rgba(79,70,229,0.20);
+    --c-text:       #0f172a;
+    --c-muted:      #475569;
+    --c-dim:        #94a3b8;
+    --shadow-card:  0 1px 3px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.03);
+    --shadow-hover: 0 4px 16px rgba(0,0,0,0.08);
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    background-color: var(--c-bg);
+    color: var(--c-text);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 { color: var(--c-text); font-weight: 700; letter-spacing: -0.02em; }
+  p, span { color: var(--c-muted); }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 8px; }
+  ::-webkit-scrollbar-thumb:hover { background: #334155; }
+}
+
+@layer utilities {
+  /* ── Core surface classes ───────────────────────────── */
+  .card {
+    background: var(--c-surface-1);
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .card:hover {
+    border-color: var(--c-border-md);
+    box-shadow: var(--shadow-hover);
+  }
+
+  /* Aliases for old code that uses glass / glass-card */
+  .glass {
+    background: rgba(15, 23, 42, 0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--c-border);
+  }
+  .glass-card {
+    background: var(--c-surface-1);
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .glass-card:hover {
+    border-color: var(--c-border-md);
+    box-shadow: var(--shadow-hover);
+  }
+
+  /* ── Buttons ────────────────────────────────────────── */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: var(--c-primary);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: var(--radius-btn);
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+  }
+  .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+  .btn-primary:active { transform: translateY(0); opacity: 1; }
+  .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 16px;
+    background: transparent;
+    color: var(--c-muted);
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: var(--radius-btn);
+    border: 1px solid var(--c-border);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .btn-ghost:hover { border-color: var(--c-border-md); color: var(--c-text); background: rgba(255,255,255,0.04); }
+
+  /* ── Inputs ─────────────────────────────────────────── */
+  .input {
+    width: 100%;
+    padding: 10px 14px;
+    background: var(--c-surface-2);
+    border: 1px solid var(--c-border);
+    border-radius: 10px;
+    color: var(--c-text);
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.15s ease;
+  }
+  .input::placeholder { color: var(--c-dim); }
+  .input:focus { border-color: rgba(99,102,241,0.5); }
+
+  /* ── Typography helpers ─────────────────────────────── */
+  .text-main    { color: var(--c-text)    !important; }
+  .text-primary { color: var(--c-primary) !important; }
+  .text-muted   { color: var(--c-muted)   !important; }
+  .text-dim     { color: var(--c-dim)     !important; }
+  .label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--c-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+  }
+
+  /* ── Gradient text (use sparingly) ──────────────────── */
+  .gradient-text {
+    background: linear-gradient(135deg, #818cf8 0%, #a78bfa 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── Legacy aliases ─────────────────────────────────── */
+  .bg-gradient-primary { background: var(--c-primary); }
+  .text-gradient { color: var(--c-primary); }
+
+  /* ── Hover scale — subtle only ──────────────────────── */
+  .hover-scale {
+    transition: transform 0.2s ease;
+  }
+  .hover-scale:hover { transform: scale(1.015); }
+
+  /* Kept for compat: hover-glow no longer glows, just elevates */
+  .hover-glow {
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .hover-glow:hover {
+    box-shadow: var(--shadow-hover);
+    border-color: var(--c-border-md);
+  }
+
+  /* ── Fade in ────────────────────────────────────────── */
+  .animate-fade-in {
+    animation: fadeIn 0.25s ease forwards;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Shimmer skeleton ───────────────────────────────── */
+  .skeleton {
+    background: linear-gradient(90deg,
+      var(--c-surface-2) 25%,
+      rgba(255,255,255,0.06) 50%,
+      var(--c-surface-2) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.6s infinite;
+    border-radius: 8px;
+  }
+  @keyframes shimmer {
+    from { background-position: 200% 0; }
+    to   { background-position: -200% 0; }
+  }
+
+  /* ── Badge ──────────────────────────────────────────── */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+  .badge-primary {
+    background: var(--c-primary-bg);
+    color: #818cf8;
+    border: 1px solid var(--c-primary-bd);
+  }
+  .badge-success {
+    background: rgba(16,185,129,0.1);
+    color: #34d399;
+    border: 1px solid rgba(16,185,129,0.2);
+  }
+  .badge-warning {
+    background: rgba(245,158,11,0.1);
+    color: #fbbf24;
+    border: 1px solid rgba(245,158,11,0.2);
+  }
+  .badge-danger {
+    background: rgba(239,68,68,0.1);
+    color: #f87171;
+    border: 1px solid rgba(239,68,68,0.2);
+  }
+
+  /* ── Section divider ────────────────────────────────── */
+  .divider {
+    height: 1px;
+    background: var(--c-border);
+    margin: 20px 0;
+  }
+}
+
+/* ── Recharts override ──────────────────────────────────── */
+.recharts-default-tooltip {
+  background-color: #111827 !important;
+  border: 1px solid rgba(255,255,255,0.08) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.4) !important;
+  font-size: 12px !important;
+}
