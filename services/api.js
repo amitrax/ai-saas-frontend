@@ -1,8 +1,7 @@
 import axios from "axios";
+import BASE_URL from "@/utils/api";
 
-const API_BASE_URL = typeof window !== "undefined"
-  ? `http://${window.location.hostname}:5000/api`
-  : "http://127.0.0.1:5000/api";
+const API_BASE_URL = `${BASE_URL}/api`;
 
 const api = axios.create({
   baseURL: API_BASE_URL,

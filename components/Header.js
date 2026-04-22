@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Bars3Icon, BellIcon, SunIcon, MoonIcon } from "@heroicons/react/24/outline";
+import BASE_URL from "@/utils/api";
 
 export default function Header({ title, onMenuClick }) {
   const [user, setUser] = useState(null);
@@ -80,7 +81,7 @@ export default function Header({ title, onMenuClick }) {
         <Link href="/profile" className="flex items-center gap-2.5 group">
           {user?.avatar_url ? (
             <img 
-              src={`http://${typeof window !== 'undefined' ? window.location.hostname : '127.0.0.1'}:5000${user.avatar_url}`} 
+              src={`${BASE_URL}${user.avatar_url}`} 
               alt="Avatar" 
               className="w-7 h-7 rounded-lg object-cover" 
             />

@@ -3,6 +3,7 @@ import Head from "next/head";
 import { useRouter } from "next/router";
 import Layout from "@/components/Layout";
 import { getProfileAPI, updateNameAPI, updateAvatarAPI, uploadFileAPI } from "@/services/api";
+import BASE_URL from "@/utils/api";
 import {
   CheckBadgeIcon,
   PencilIcon,
@@ -148,7 +149,7 @@ export default function Profile() {
   const inputStyle = { background: "var(--c-surface-2)", borderColor: "var(--c-border)", color: "var(--c-text)" };
 
   // Helper for dynamic API base URL for images
-  const apiBase = typeof window !== "undefined" ? `http://${window.location.hostname}:5000` : "http://127.0.0.1:5000";
+  const apiBase = BASE_URL;
 
   return (
     <>
