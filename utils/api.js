@@ -1,3 +1,3 @@
-const BASE_URL = process.env.NEXT_PUBLIC_API_URL || "https://ai-saas-backend-1.onrender.com";
+const BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
 export default BASE_URL;

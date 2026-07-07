@@ -74,6 +74,7 @@ export default function Dashboard() {
   const [profile, setProfile] = useState(null);
   const [activity, setActivity] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     (async () => {
@@ -81,8 +82,16 @@ export default function Dashboard() {
         const [p, a] = await Promise.all([getProfileAPI(), getActivityAPI()]);
         setProfile(p.data.data);
         setActivity(a.data.data);
-      } catch {}
-      finally { setLoading(false); }
+      } catch (err) {
+        const msg =
+          err?.response?.data?.message ||
+          err?.message ||
+          "Failed to connect to the server. Is the backend running on port 5000?";
+        setError(msg);
+        console.error("[Dashboard] API error:", err);
+      } finally {
+        setLoading(false);
+      }
     })();
   }, []);
 
@@ -111,6 +120,29 @@ export default function Dashboard() {
         <meta name="description" content="Your NeuroForge AI usage overview." />
       </Head>
       <Layout title="Dashboard">
+        {error && (
+          <div
+            className="mb-4 px-4 py-3 rounded-xl text-sm flex items-start gap-3"
+            style={{
+              background: "rgba(239,68,68,0.12)",
+              border: "1px solid rgba(239,68,68,0.3)",
+              color: "#fca5a5",
+            }}
+          >
+            <span className="text-lg leading-none">⚠️</span>
+            <div className="flex-1">
+              <p className="font-semibold text-red-300 mb-0.5">Failed to load dashboard data</p>
+              <p style={{ color: "#fca5a5" }}>{error}</p>
+            </div>
+            <button
+              onClick={() => window.location.reload()}
+              className="text-xs font-medium px-3 py-1 rounded-lg flex-shrink-0"
+              style={{ background: "rgba(239,68,68,0.2)", color: "#fca5a5" }}
+            >
+              Retry
+            </button>
+          </div>
+        )}
         <div className="flex flex-col gap-6 animate-fade-in">
 
           {/* ── Page header ── */}

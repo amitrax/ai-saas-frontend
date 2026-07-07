@@ -49,6 +49,18 @@ export const verifyOtpAPI = (data) => api.post("/auth/verify-otp", data);
 export const forgotPasswordAPI = (data) => api.post("/auth/forgot-password", data);
 export const resetPasswordAPI = (data) => api.post("/auth/reset-password", data);
 
+/**
+ * Initiates the Google OAuth 2.0 flow.
+ * Redirects the browser to the backend which then redirects to Google's
+ * official login/consent page. Google handles all authentication, including
+ * 2-Step Verification (prompts, OTP, passkeys, authenticator).
+ */
+export const googleLoginAPI = () => {
+  if (typeof window !== "undefined") {
+    window.location.href = `${API_BASE_URL}/auth/google/login`;
+  }
+};
+
 // --- User APIs ---
 export const getProfileAPI = () => api.get("/user/profile");
 export const getActivityAPI = () => api.get("/user/activity");
